@@ -1,0 +1,27 @@
+# --- tuyo: nunca se sube ---
+mis-ajustes.toml
+.env
+*.key
+*.pem
+*.jks
+*.keystore
+privado.json
+config.json
+devices.json
+tinytuya.json
+snapshot.json
+tuyacreds.json
+android/firma/
+android/local.properties
+tele/data/
+capturas/
+*.apk
+
+# --- generado ---
+.gradle/
+build/
+.idea/
+*.iml
+.vscode/
+venv/
+__pycache__/

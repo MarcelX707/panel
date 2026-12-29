@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NAS: uso y discos -->
+<casa.panel.vista.Plano
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="239"
+    android:layout_marginTop="17dp" android:orientation="vertical" android:paddingHorizontal="25dp"
+    android:paddingTop="14dp" android:paddingBottom="18dp">
+
+    <casa.panel.vista.Cabecera
+        android:id="@+id/nas_titulo" android:layout_width="match_parent" android:layout_height="30dp"
+        app:titulo="NAS" app:glosa="倉庫" />
+
+    <LinearLayout
+        android:orientation="horizontal" android:id="@+id/metricas" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="52" android:layout_marginTop="8dp" />
+
+    <LinearLayout
+        android:orientation="horizontal" android:id="@+id/discos_1" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="48" android:layout_marginTop="12dp" />
+
+    <LinearLayout
+        android:orientation="horizontal" android:id="@+id/discos_2" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="48" android:layout_marginTop="6dp" />
+
+</casa.panel.vista.Plano>

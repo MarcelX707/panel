@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Teléfono, página Tele: control completo y teclado -->
+<casa.panel.vista.Plano
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/pantalla_tele" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:orientation="vertical"
+    android:paddingHorizontal="16dp" android:paddingTop="10dp" android:paddingBottom="16dp"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="48dp"
+        android:gravity="center_vertical">
+
+        <casa.panel.vista.Cabecera
+            android:id="@+id/tele_titulo" android:layout_width="0dp" android:layout_height="30dp"
+            android:layout_weight="1" app:titulo="Tele LG" app:glosa="映像" app:nota="Conectada" />
+
+        <casa.panel.vista.Placa
+            app:rotulo="Encender o apagar la tele" android:id="@+id/tele_energia" android:layout_width="48dp"
+            android:layout_height="48dp" android:layout_marginStart="14dp" app:nivel="peligro"
+            app:icono="@drawable/ic_encender" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:orientation="vertical" android:id="@+id/tele_cuerpo" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1">
+
+        <LinearLayout
+            android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="46dp"
+            android:layout_marginTop="10dp">
+
+            <casa.panel.vista.Placa
+                app:rotulo="Prime Video" android:id="@+id/app_1" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Antena" android:id="@+id/app_2" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp"
+                android:layout_marginStart="8dp" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Jellyfin" android:id="@+id/app_3" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp"
+                android:layout_marginStart="8dp" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="YouTube" android:id="@+id/app_4" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp"
+                android:layout_marginStart="8dp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="46dp"
+            android:layout_marginTop="8dp">
+
+            <casa.panel.vista.Placa
+                app:rotulo="Netflix" android:id="@+id/app_5" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Disney+" android:id="@+id/app_6" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp"
+                android:layout_marginStart="8dp" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Spotify" android:id="@+id/app_7" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp"
+                android:layout_marginStart="8dp" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Navegador" android:id="@+id/app_8" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp"
+                android:layout_marginStart="8dp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="46dp"
+            android:layout_marginTop="8dp">
+
+            <casa.panel.vista.Placa
+                app:rotulo="HDMI 1" android:id="@+id/app_hdmi1" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="HDMI 2" android:id="@+id/app_hdmi2" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp"
+                android:layout_marginStart="8dp" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="HDMI 3" android:id="@+id/app_hdmi3" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp"
+                android:layout_marginStart="8dp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="46dp"
+            android:layout_marginTop="12dp">
+
+            <casa.panel.vista.Placa
+                app:rotulo="Retroceder" android:id="@+id/t_atras_rapido" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp"
+                app:icono="@drawable/ic_atras_rapido" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Reproducir" android:id="@+id/t_seguir" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp"
+                android:layout_marginStart="8dp" app:icono="@drawable/ic_seguir" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Pausar" android:id="@+id/t_pausa" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp"
+                android:layout_marginStart="8dp" app:icono="@drawable/ic_pausa" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Avanzar" android:id="@+id/t_adelante" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp"
+                android:layout_marginStart="8dp" app:icono="@drawable/ic_adelante_rapido" />
+
+        </LinearLayout>
+
+        <casa.panel.vista.Plano
+            android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="12dp"
+            android:padding="3dp" app:fondo="stone1">
+
+            <casa.panel.vista.Placa
+                app:rotulo="Flechas" android:id="@+id/modo_flechas" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:nivel="segmento" app:cuerpo="15dp" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Puntero" android:id="@+id/modo_puntero" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:nivel="segmento" app:cuerpo="15dp" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Números" android:id="@+id/modo_numeros" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:nivel="segmento" app:cuerpo="15dp" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Teclado" android:id="@+id/modo_teclado" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:nivel="segmento" app:cuerpo="15dp" />
+
+        </casa.panel.vista.Plano>
+
+        <LinearLayout
+            android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:layout_marginTop="12dp">
+
+            <FrameLayout
+                android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+
+                <casa.panel.vista.Cruceta
+                    android:id="@+id/flechas" android:layout_width="match_parent" android:layout_height="match_parent" />
+
+                <casa.panel.vista.Tactil
+                    android:id="@+id/puntero" android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:orientation="vertical" android:id="@+id/numeros" android:layout_width="match_parent"
+                    android:layout_height="match_parent" android:visibility="gone">
+
+                    <LinearLayout
+                        android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp"
+                        android:layout_weight="1">
+
+                        <casa.panel.vista.Placa
+                            app:rotulo="1" android:tag="1" android:layout_width="0dp" android:layout_height="match_parent"
+                            android:layout_weight="1" app:cuerpo="20dp" />
+
+                        <casa.panel.vista.Placa
+                            app:rotulo="2" android:tag="2" android:layout_width="0dp" android:layout_height="match_parent"
+                            android:layout_weight="1" app:cuerpo="20dp" android:layout_marginStart="6dp" />
+
+                        <casa.panel.vista.Placa
+                            app:rotulo="3" android:tag="3" android:layout_width="0dp" android:layout_height="match_parent"
+                            android:layout_weight="1" app:cuerpo="20dp" android:layout_marginStart="6dp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp"
+                        android:layout_weight="1" android:layout_marginTop="6dp">
+
+                        <casa.panel.vista.Placa
+                            app:rotulo="4" android:tag="4" android:layout_width="0dp" android:layout_height="match_parent"
+                            android:layout_weight="1" app:cuerpo="20dp" />
+
+                        <casa.panel.vista.Placa
+                            app:rotulo="5" android:tag="5" android:layout_width="0dp" android:layout_height="match_parent"
+                            android:layout_weight="1" app:cuerpo="20dp" android:layout_marginStart="6dp" />
+
+                        <casa.panel.vista.Placa
+                            app:rotulo="6" android:tag="6" android:layout_width="0dp" android:layout_height="match_parent"
+                            android:layout_weight="1" app:cuerpo="20dp" android:layout_marginStart="6dp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp"
+                        android:layout_weight="1" android:layout_marginTop="6dp">
+
+                        <casa.panel.vista.Placa
+                            app:rotulo="7" android:tag="7" android:layout_width="0dp" android:layout_height="match_parent"
+                            android:layout_weight="1" app:cuerpo="20dp" />
+
+                        <casa.panel.vista.Placa
+                            app:rotulo="8" android:tag="8" android:layout_width="0dp" android:layout_height="match_parent"
+                            android:layout_weight="1" app:cuerpo="20dp" android:layout_marginStart="6dp" />
+
+                        <casa.panel.vista.Placa
+                            app:rotulo="9" android:tag="9" android:layout_width="0dp" android:layout_height="match_parent"
+                            android:layout_weight="1" app:cuerpo="20dp" android:layout_marginStart="6dp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp"
+                        android:layout_weight="1" android:layout_marginTop="6dp">
+
+                        <casa.panel.vista.Placa
+                            app:rotulo="-" android:tag="-" android:layout_width="0dp" android:layout_height="match_parent"
+                            android:layout_weight="1" app:cuerpo="20dp" />
+
+                        <casa.panel.vista.Placa
+                            app:rotulo="0" android:tag="0" android:layout_width="0dp" android:layout_height="match_parent"
+                            android:layout_weight="1" app:cuerpo="20dp" android:layout_marginStart="6dp" />
+
+                        <casa.panel.vista.Placa
+                            app:rotulo="OK" android:tag="OK" android:layout_width="0dp" android:layout_height="match_parent"
+                            android:layout_weight="1" app:cuerpo="20dp" android:layout_marginStart="6dp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:orientation="vertical" android:id="@+id/teclado" android:layout_width="match_parent"
+                    android:layout_height="match_parent" android:visibility="gone">
+
+                    <casa.panel.vista.Campo
+                        android:id="@+id/escribir" android:layout_width="match_parent" android:layout_height="50dp"
+                        android:textSize="16dp" android:hint="Escribir" android:maxLines="1"
+                        android:inputType="textNoSuggestions|textVisiblePassword" android:imeOptions="actionGo|flagNoExtractUi" />
+
+                    <LinearLayout
+                        android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="44dp"
+                        android:layout_marginTop="6dp">
+
+                        <casa.panel.vista.Placa
+                            app:rotulo="Borrar" android:id="@+id/borrar" android:layout_width="0dp"
+                            android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp" app:repite="true" />
+
+                        <casa.panel.vista.Placa
+                            app:rotulo="Intro" android:id="@+id/intro" android:layout_width="0dp"
+                            android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="6dp"
+                            app:cuerpo="15dp" />
+
+                    </LinearLayout>
+
+                    <Space
+                        android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1" />
+
+                    <casa.panel.vista.Etiqueta
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp" android:textSize="14dp" app:tinta="fg2" android:text="Sonido por" />
+
+                    <LinearLayout
+                        android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="44dp">
+
+                        <casa.panel.vista.Placa
+                            app:rotulo="Soundbar" android:id="@+id/sonido_1" android:layout_width="0dp"
+                            android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp" />
+
+                        <casa.panel.vista.Placa
+                            app:rotulo="Parlantes" android:id="@+id/sonido_2" android:layout_width="0dp"
+                            android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="6dp"
+                            app:cuerpo="15dp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </FrameLayout>
+
+            <casa.panel.vista.Plano
+                android:layout_width="64dp" android:layout_height="match_parent" android:layout_marginStart="9dp"
+                android:orientation="vertical" android:gravity="center_horizontal" app:fondo="field" app:borde="vein">
+
+                <casa.panel.vista.Placa
+                    app:rotulo="Subir volumen" android:id="@+id/vol_mas" android:layout_width="match_parent"
+                    android:layout_height="0dp" android:layout_weight="1" app:icono="@drawable/ic_mas" app:repite="true" />
+
+                <casa.panel.vista.Etiqueta
+                    android:id="@+id/vol_mas_n" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:paddingVertical="12dp" android:textSize="15dp" app:letra="media" android:text="Vol." />
+
+                <casa.panel.vista.Placa
+                    app:rotulo="Bajar volumen" android:id="@+id/vol_menos" android:layout_width="match_parent"
+                    android:layout_height="0dp" android:layout_weight="1" app:icono="@drawable/ic_menos" app:repite="true" />
+
+            </casa.panel.vista.Plano>
+
+            <casa.panel.vista.Plano
+                android:layout_width="64dp" android:layout_height="match_parent" android:layout_marginStart="9dp"
+                android:orientation="vertical" android:gravity="center_horizontal" app:fondo="field" app:borde="vein">
+
+                <casa.panel.vista.Placa
+                    app:rotulo="Subir canal" android:id="@+id/canal_mas" android:layout_width="match_parent"
+                    android:layout_height="0dp" android:layout_weight="1" app:icono="@drawable/ic_mas" app:repite="true" />
+
+                <casa.panel.vista.Etiqueta
+                    android:id="@+id/canal_mas_n" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:paddingVertical="12dp" android:textSize="15dp" app:letra="media" android:text="Canal" />
+
+                <casa.panel.vista.Placa
+                    app:rotulo="Bajar canal" android:id="@+id/canal_menos" android:layout_width="match_parent"
+                    android:layout_height="0dp" android:layout_weight="1" app:icono="@drawable/ic_menos" app:repite="true" />
+
+            </casa.panel.vista.Plano>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="46dp"
+            android:layout_marginTop="12dp">
+
+            <casa.panel.vista.Placa
+                app:rotulo="Atrás" android:id="@+id/t_atras" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Inicio" android:id="@+id/t_inicio" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp"
+                android:layout_marginStart="8dp" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Salir" android:id="@+id/t_salir" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp"
+                android:layout_marginStart="8dp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="46dp"
+            android:layout_marginTop="8dp">
+
+            <casa.panel.vista.Placa
+                app:rotulo="Guía" android:id="@+id/t_guia" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Ajustes" android:id="@+id/t_ajustes" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp"
+                android:layout_marginStart="8dp" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Silenciar" android:id="@+id/t_silenciar" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:cuerpo="15dp"
+                android:layout_marginStart="8dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</casa.panel.vista.Plano>

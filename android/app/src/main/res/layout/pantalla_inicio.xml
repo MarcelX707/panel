@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pantalla Inicio -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal" android:id="@+id/pantalla_inicio" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:paddingHorizontal="21dp" android:paddingTop="84dp"
+    android:paddingBottom="21dp">
+
+    <LinearLayout
+        android:orientation="vertical" android:layout_width="0dp" android:layout_height="match_parent"
+        android:layout_weight="775">
+
+        <include
+            layout="@layout/tarjeta_laptop" />
+
+        <include
+            layout="@layout/tarjeta_nas" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:orientation="vertical" android:layout_width="0dp" android:layout_height="match_parent"
+        android:layout_weight="500" android:layout_marginStart="17dp">
+
+        <include
+            layout="@layout/tarjeta_claude" />
+
+        <LinearLayout
+            android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="112dp"
+            android:layout_marginTop="15dp">
+
+            <casa.panel.vista.Ficha
+                android:id="@+id/mic_ficha" android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" app:titulo="Micrófono" app:nota="Activo" app:icono="@drawable/ic_mic" />
+
+            <casa.panel.vista.Ficha
+                android:id="@+id/luz_ficha" android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" android:layout_marginStart="17dp" app:titulo="Habitación" app:nota="Encendida"
+                app:icono="@drawable/ic_encender" />
+
+        </LinearLayout>
+
+        <include
+            layout="@layout/tarjeta_tele_corta" />
+
+    </LinearLayout>
+
+</LinearLayout>

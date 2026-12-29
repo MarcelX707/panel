@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Raíz para teléfonos en vertical: 412 dp de ancho, tres páginas y navegación abajo. -->
+<casa.panel.vista.HojaRegistro
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raiz" android:layout_width="match_parent" android:layout_height="match_parent">
+
+    <LinearLayout
+        android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+
+        <LinearLayout
+            android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="58dp"
+            android:paddingHorizontal="16dp" android:gravity="center_vertical">
+
+            <casa.panel.vista.Etiqueta
+                android:id="@+id/reloj" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="28dp" app:letra="negrita" android:text="Inicio" />
+
+            <casa.panel.vista.Etiqueta
+                android:id="@+id/conexion" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginStart="12dp" android:gravity="end" android:textSize="11dp"
+                app:letra="mono" app:tinta="fg3" android:maxLines="1" android:ellipsize="end"
+                android:text="laptop por wifi" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Ajustes" android:id="@+id/ajustes" android:layout_width="46dp" android:layout_height="46dp"
+                android:layout_marginStart="10dp" app:icono="@drawable/ic_ajustes" />
+
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:layout_marginTop="8dp">
+
+            <include
+                layout="@layout/tel_inicio" />
+
+            <include
+                layout="@layout/tel_laptop" />
+
+            <include
+                layout="@layout/tel_tele" />
+
+        </FrameLayout>
+
+        <casa.panel.vista.Plano
+            android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp" android:layout_marginTop="8dp" android:layout_marginBottom="8dp"
+            android:padding="4dp" app:fondo="stone1">
+
+            <casa.panel.vista.Placa
+                app:rotulo="Inicio" android:id="@+id/ir_inicio" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:nivel="segmento" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Laptop" android:id="@+id/ir_laptop" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:nivel="segmento" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Tele" android:id="@+id/ir_tele" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" app:nivel="segmento" />
+
+        </casa.panel.vista.Plano>
+
+    </LinearLayout>
+
+    <casa.panel.vista.Plano
+        android:id="@+id/aviso" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+        android:layout_marginBottom="84dp" android:paddingHorizontal="18dp" android:paddingVertical="13dp"
+        android:gravity="center" app:fondo="stone4" app:borde="edge" android:visibility="gone"
+        android:elevation="8dp">
+
+        <casa.panel.vista.Etiqueta
+            android:id="@+id/aviso_texto" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textSize="15dp" />
+
+    </casa.panel.vista.Plano>
+
+</casa.panel.vista.HojaRegistro>

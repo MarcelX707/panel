@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Control de la tele</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b3440">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#0b3440;color:#fff;font:600 16px/1.3 system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+main{max-width:420px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));display:grid;gap:14px}
+button,input{font:inherit;color:inherit;border:0;border-radius:16px;background:#164c5a;min-height:50px;min-width:0}
+button{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+button:active,button.on{background:#ff8f6b;color:#0b2a33}
+:focus-visible{outline:3px solid #ff8f6b;outline-offset:2px}
+svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:20px;margin:0}#st{margin:2px 0 0;font-size:14px;font-weight:500;color:#b9d6da}
+#pw{width:56px;height:56px;border-radius:50%;background:#c8372d}
+.r{display:grid;gap:10px;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column}
+.c4{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}.c3{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#pad{width:min(100%,272px);aspect-ratio:1;margin:auto;border-radius:50%;background:#164c5a;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);overflow:hidden}
+#pad button{background:none;border-radius:0}#pad button:active{background:#ff8f6b}
+#pad .ok{background:#fff;color:#0b3440;border-radius:50%;font-size:22px}
+#touch{height:272px;border-radius:24px;background:#164c5a;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#b9d6da;font-weight:500;touch-action:none;cursor:crosshair}
+.k{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:10px}.k>div{display:grid;gap:4px;text-align:center}.k small{font-size:14px;color:#b9d6da;align-self:center}
+#apps button{min-height:56px;font-size:15px}
+input{width:100%;padding:0 14px;font-size:16px;user-select:text;-webkit-user-select:text}input::placeholder{color:#b9d6da}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}form button{padding:0 18px}
+#pair{background:#fff;color:#0b3440;border-radius:20px;padding:18px;display:grid;gap:12px}#pair p{margin:0;font-weight:500}#pair input{background:#dfeaec}#pair input::placeholder{color:#45636b}#pair button{background:#0b3440;color:#fff}
+#msg{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:388px;margin:auto;background:#fff;color:#0b3440;padding:14px 16px;border-radius:14px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<header><div><h1>Tele LG</h1><p id="st" role="status">Conectando…</p></div><button id="pw" aria-label="Encender o apagar la tele"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.500 7a8 8 0 1 0 11 0"/></svg></button></header>
+<section id="pair" hidden><p id="pt"></p><button id="pb">Emparejar con la tele</button><form id="pf" hidden><input id="pin" inputmode="numeric" autocomplete="off" placeholder="Código de la tele" aria-label="Código de la tele"><button>Listo</button></form></section>
+<div class="r" id="mode"><button data-m="keys" class="on">Flechas</button><button data-m="touch">Puntero</button><button data-m="nums">Números</button></div>
+<div id="keys"><div id="pad"><i></i><button data-k="UP" data-rep aria-label="Arriba"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button><i></i><button data-k="LEFT" data-rep aria-label="Izquierda"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ok" data-k="ENTER">OK</button><button data-k="RIGHT" data-rep aria-label="Derecha"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><i></i><button data-k="DOWN" data-rep aria-label="Abajo"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button><i></i></div></div>
+<div id="touchw" hidden><div id="touch">Desliza para mover el puntero. Toca para elegir. Dos dedos para bajar o subir.</div></div>
+<div id="nums" class="c3" hidden></div>
+<div class="r"><button data-k="BACK">Atrás</button><button data-k="HOME">Inicio</button><button data-k="EXIT">Salir</button></div>
+<div class="k"><div><button data-k="VOLUMEUP" data-rep aria-label="Subir volumen">+</button><small id="vol">Volumen</small><button data-k="VOLUMEDOWN" data-rep aria-label="Bajar volumen">−</button></div>
+<div><button data-t="mute" id="mute">Silenciar</button><button data-k="GUIDE">Guía</button><button data-k="MENU">Ajustes</button></div>
+<div><button data-k="CHANNELUP" data-rep aria-label="Canal siguiente">+</button><small>Canal</small><button data-k="CHANNELDOWN" data-rep aria-label="Canal anterior">−</button></div></div>
+<div class="r" id="out" role="group" aria-label="Salida de sonido"><button data-o="external_optical">Soundbar</button><button data-o="tv_speaker">Parlantes de la tele</button></div>
+<div class="c4"><button data-k="REWIND" aria-label="Retroceder"><svg viewBox="0 0 24 24"><path d="M11 6l-8 6 8 6zM21 6l-8 6 8 6z"/></svg></button><button data-k="PLAY" aria-label="Reproducir"><svg viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></svg></button><button data-k="PAUSE" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button data-k="FASTFORWARD" aria-label="Adelantar"><svg viewBox="0 0 24 24"><path d="M3 6l8 6-8 6zM13 6l8 6-8 6z"/></svg></button></div>
+<div id="apps" class="c3"></div>
+<form id="tf"><input id="txt" autocomplete="off" placeholder="Escribir en la tele" aria-label="Texto para la tele"><button>Enviar</button></form>
+<div class="r"><button data-t="del">Borrar letra</button><button data-t="enter">Intro</button></div>
+</main><div id="msg" role="alert" hidden></div>
+<script>fetch('apps').then(r=>r.json()).then(APPS=>{
+const $=i=>document.getElementById(i);
+$('apps').innerHTML=APPS.map(a=>`<button data-app="${a[0]}">${a[1]}</button>`).join('');
+$('nums').innerHTML=[1,2,3,4,5,6,7,8,9,'DASH',0,'ENTER'].map(n=>`<button data-k="${n}">${n=='DASH'?'–':n=='ENTER'?'OK':n}</button>`).join('');
+let ws,s={},mt;
+const say=t=>{$('msg').textContent=t;$('msg').hidden=false;clearTimeout(mt);mt=setTimeout(()=>$('msg').hidden=true,3500)};
+const send=o=>{if(ws&&ws.readyState==1)ws.send(JSON.stringify(o));else say('Sin conexión con el control')};
+const draw=()=>{const a=APPS.find(x=>x[0]==s.app);
+$('st').textContent=s.on?'Encendida'+(a?' · '+a[1]:''):s.paired?'Apagada o sin conexión':'Sin emparejar';
+$('vol').textContent=s.volume==null?'Volumen':s.muted?'Silencio':'Volumen '+s.volume;$('mute').classList.toggle('on',!!s.muted);
+$('pair').hidden=s.on||s.paired&&!s.pairing;$('pf').hidden=!s.pairing;$('pb').hidden=!!s.pairing;
+$('pt').textContent=s.pairing?'Escribe el código que aparece en la tele.':'Enciende la tele y empareja este control. Solo se hace una vez.';
+document.querySelectorAll('[data-o]').forEach(b=>{const y=s.on&&b.dataset.o==s.output;b.classList.toggle('on',y);b.setAttribute('aria-pressed',y)});
+document.querySelectorAll('[data-app]').forEach(b=>b.classList.toggle('on',s.on&&b.dataset.app==s.app))};
+const open=()=>{ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host+'/ws');
+ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.error)say(m.error);else{s=m;draw()}};
+ws.onclose=()=>{s={paired:true};draw();$('st').textContent='Reconectando…';setTimeout(open,1500)}};open();
+let rep,rd;const stop=()=>{clearTimeout(rd);clearInterval(rep)};
+const act=b=>{const d=b.dataset;if(navigator.vibrate)navigator.vibrate(12);send(d.k?{t:'key',k:d.k}:d.app?{t:'app',id:d.app}:{t:d.t})};
+document.querySelectorAll('[data-k],[data-app],[data-t]').forEach(b=>{
+b.addEventListener('click',e=>{if(!('rep' in b.dataset)||e.detail==0)act(b)});
+if('rep' in b.dataset)b.addEventListener('pointerdown',e=>{if(e.button)return;act(b);stop();rd=setTimeout(()=>rep=setInterval(()=>act(b),130),420)})});
+['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,stop));document.addEventListener('visibilitychange',stop);document.addEventListener('contextmenu',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('pw').onclick=()=>{if(s.on)send({t:'off'});else{send({t:'wake'});say('Intentando encender la tele…')}};
+$('pb').onclick=()=>{send({t:'pair'});say('Mira la tele: aparecerá un código')};
+$('pf').onsubmit=e=>{e.preventDefault();send({t:'pin',v:$('pin').value.trim()});$('pin').value=''};
+$('tf').onsubmit=e=>{e.preventDefault();if($('txt').value){send({t:'text',s:$('txt').value});$('txt').value=''}};
+$('out').onclick=e=>{const v=e.target.dataset.o;if(v&&v!=s.output)send({t:'output',v})};
+$('mode').onclick=e=>{const m=e.target.dataset.m;if(!m)return;document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m==m));$('keys').hidden=m!='keys';$('touchw').hidden=m!='touch';$('nums').hidden=m!='nums'};
+const T=$('touch'),P=new Map();let dx=0,dy=0,sy=0,moved=0,multi=false,tick;
+T.onpointerdown=e=>{T.setPointerCapture(e.pointerId);if(!P.size){moved=0;multi=false}P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size>1)multi=true;
+if(!tick)tick=setInterval(()=>{if(Math.abs(dx)>=1||Math.abs(dy)>=1){send({t:'move',x:Math.round(dx),y:Math.round(dy)});dx=dy=0}if(Math.abs(sy)>12){send({t:'scroll',y:sy>0?10:-10});sy=0}},35)};
+T.onpointermove=e=>{const p=P.get(e.pointerId);if(!p)return;const x=e.clientX-p[0],y=e.clientY-p[1];P.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(x)+Math.abs(y);if(P.size>1)sy+=y;else if(!multi){dx+=x*2.2;dy+=y*2.2}};
+T.onpointerup=T.onpointercancel=e=>{P.delete(e.pointerId);if(!P.size){clearInterval(tick);tick=0;if(e.type=='pointerup'&&moved<8&&!multi)send({t:'click'})}};
+const KM={ArrowUp:'UP',ArrowDown:'DOWN',ArrowLeft:'LEFT',ArrowRight:'RIGHT',Enter:'ENTER',Backspace:'BACK',Escape:'BACK'};
+addEventListener('keydown',e=>{if(/INPUT|BUTTON/.test(e.target.tagName)&&!e.key.startsWith('Arrow')||e.target.tagName=='INPUT')return;if(KM[e.key]){e.preventDefault();send({t:'key',k:KM[e.key]})}});
+})</script></body></html>

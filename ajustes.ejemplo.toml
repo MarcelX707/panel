@@ -1,0 +1,42 @@
+# Ajustes de tu casa. La primera vez, instalar.sh copia este archivo a
+#   ~/.config/panel-agente/ajustes.toml
+# y desde ahí se edita con:  panel-agente editar
+# Aquí no van contraseñas ni claves: esas las pide cada comando y quedan en privado.json.
+
+[laptop]
+puerto = 8770
+puerto_busqueda = 8771
+solo_usb = false                 # true: no abre ningún puerto en la red
+reproductores = ["spotify", "youtube", "vlc"]   # aparecen aunque estén cerrados
+
+[nas]
+direccion = ""                   # por ejemplo "192.168.1.50"; vacío si no tienes NAS
+puerto_glances = 61208
+discos = []                      # hasta 4 nombres, en el orden que quieras; vacío = los que encuentre
+consumo_base = 30                # vatios fijos (placa y discos), para estimar el consumo
+consumo_cpu = 50                 # vatios de la CPU a tope, si el NAS no los mide
+
+[tele]
+direccion = ""                   # equipo que corre la carpeta tele/; vacío = el mismo NAS
+puerto = 8765
+inicio = ["YouTube", "Netflix", "Jellyfin", "Prime Video"]   # los 4 botones del control corto
+# Hasta 8 apps. El id es el identificador de la app en webOS.
+apps = [
+  { nombre = "Antena", id = "com.webos.app.livetv" },
+  { nombre = "YouTube", id = "youtube.leanback.v4" },
+  { nombre = "Netflix", id = "netflix" },
+  { nombre = "Jellyfin", id = "org.jellyfin.webos" },
+  { nombre = "Prime Video", id = "amazon" },
+  { nombre = "Disney+", id = "com.disney.disneyplus-prod" },
+  { nombre = "Spotify", id = "spotify-beta" },
+  { nombre = "Navegador", id = "com.webos.app.browser" },
+]
+# Hasta 2 salidas: external_optical, external_arc, tv_speaker, headphone, lineout, bt_soundbar
+sonido = [
+  { nombre = "Soundbar", id = "external_optical" },
+  { nombre = "Parlantes", id = "tv_speaker" },
+]
+
+[claude]
+espera_permiso = 45              # segundos que Claude Code espera tu respuesta en la app
+uso_cada_min = 15                # si /usage no trae los datos, cada cuánto preguntar con un mensaje mínimo; 0 = solo al tocar

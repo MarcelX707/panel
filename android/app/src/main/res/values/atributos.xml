@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Atributos de las vistas propias. Los de color guardan el nombre de un rol de Paleta.kt. -->
+    <declare-styleable name="Panel">
+        <attr name="fondo" format="string" />
+        <attr name="borde" format="string" />
+        <attr name="tinta" format="string" />
+        <attr name="letra" format="string" />
+        <attr name="nivel" format="string" />
+        <attr name="rotulo" format="string" />
+        <attr name="titulo" format="string" />
+        <attr name="glosa" format="string" />
+        <attr name="nota" format="string" />
+        <attr name="icono" format="reference" />
+        <attr name="cuerpo" format="dimension" />
+        <attr name="repite" format="boolean" />
+        <attr name="vertical" format="boolean" />
+    </declare-styleable>
+</resources>

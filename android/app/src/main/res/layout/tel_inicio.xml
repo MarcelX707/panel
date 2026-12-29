@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Teléfono, página Inicio: Claude, micrófono, luz y NAS -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/pantalla_inicio" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:scrollbars="none" android:fadingEdgeLength="20dp"
+    android:requiresFadingEdge="vertical">
+
+    <LinearLayout
+        android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="12dp" android:paddingBottom="12dp">
+
+        <include
+            layout="@layout/tel_claude" />
+
+        <LinearLayout
+            android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="104dp"
+            android:layout_marginTop="12dp">
+
+            <casa.panel.vista.Ficha
+                android:id="@+id/mic_ficha" android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" app:titulo="Micrófono" app:nota="Activo" app:icono="@drawable/ic_mic" />
+
+            <casa.panel.vista.Ficha
+                android:id="@+id/luz_ficha" android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" android:layout_marginStart="12dp" app:titulo="Habitación" app:nota="Encendida"
+                app:icono="@drawable/ic_encender" />
+
+        </LinearLayout>
+
+        <include
+            layout="@layout/tel_nas" />
+
+    </LinearLayout>
+
+</ScrollView>

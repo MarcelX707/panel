@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Luz de la habitación -->
+<casa.panel.vista.Plano
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+    android:paddingHorizontal="25dp" android:paddingTop="14dp" android:paddingBottom="22dp">
+
+    <LinearLayout
+        android:orientation="vertical" android:layout_width="0dp" android:layout_height="match_parent"
+        android:layout_weight="1">
+
+        <casa.panel.vista.Cabecera
+            android:layout_width="match_parent" android:layout_height="30dp" app:titulo="Habitación" app:glosa="部屋" />
+
+        <Space
+            android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1" />
+
+        <casa.panel.vista.Etiqueta
+            android:id="@+id/luz_estado" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="34dp" app:letra="negrita" android:maxLines="1" android:ellipsize="end"
+            android:text="Encendida" />
+
+        <casa.panel.vista.Etiqueta
+            android:id="@+id/luz_detalle" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:textSize="15dp" app:tinta="fg2" android:maxLines="3"
+            android:text="Interruptor por wifi" />
+
+    </LinearLayout>
+
+    <casa.panel.vista.InterruptorPared
+        android:id="@+id/luz_pared" android:layout_width="156dp" android:layout_height="match_parent"
+        android:layout_marginStart="18dp" android:layout_marginTop="8dp" />
+
+</casa.panel.vista.Plano>

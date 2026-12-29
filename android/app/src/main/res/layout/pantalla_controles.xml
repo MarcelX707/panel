@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pantalla Controles -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal" android:id="@+id/pantalla_controles" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:paddingHorizontal="21dp" android:paddingTop="84dp"
+    android:paddingBottom="21dp" android:visibility="gone">
+
+    <LinearLayout
+        android:orientation="vertical" android:id="@+id/controles_izquierda" android:layout_width="0dp"
+        android:layout_height="match_parent" android:layout_weight="859">
+
+        <include
+            layout="@layout/tarjeta_audio" />
+
+        <LinearLayout
+            android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="349" android:layout_marginTop="17dp">
+
+            <include
+                layout="@layout/tarjeta_habitacion" />
+
+            <include
+                layout="@layout/tarjeta_mas_tele" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <Space
+        android:layout_width="17dp" android:layout_height="match_parent" />
+
+    <include
+        layout="@layout/tarjeta_control_tele" />
+
+</LinearLayout>

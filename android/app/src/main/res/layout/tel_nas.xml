@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Teléfono: NAS -->
+<casa.panel.vista.Plano
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+    android:orientation="vertical" android:paddingHorizontal="18dp" android:paddingTop="12dp"
+    android:paddingBottom="18dp">
+
+    <casa.panel.vista.Cabecera
+        android:id="@+id/nas_titulo" android:layout_width="match_parent" android:layout_height="30dp"
+        app:titulo="NAS" app:glosa="倉庫" />
+
+    <LinearLayout
+        android:orientation="horizontal" android:id="@+id/metricas" android:layout_width="match_parent"
+        android:layout_height="48dp" android:layout_marginTop="8dp" />
+
+    <LinearLayout
+        android:orientation="horizontal" android:id="@+id/metricas_2" android:layout_width="match_parent"
+        android:layout_height="48dp" android:layout_marginTop="10dp" />
+
+    <LinearLayout
+        android:orientation="horizontal" android:id="@+id/discos_1" android:layout_width="match_parent"
+        android:layout_height="40dp" android:layout_marginTop="16dp" />
+
+    <LinearLayout
+        android:orientation="horizontal" android:id="@+id/discos_2" android:layout_width="match_parent"
+        android:layout_height="40dp" android:layout_marginTop="10dp" />
+
+    <LinearLayout
+        android:orientation="horizontal" android:id="@+id/discos_3" android:layout_width="match_parent"
+        android:layout_height="40dp" android:layout_marginTop="10dp" />
+
+    <LinearLayout
+        android:orientation="horizontal" android:id="@+id/discos_4" android:layout_width="match_parent"
+        android:layout_height="40dp" android:layout_marginTop="10dp" />
+
+</casa.panel.vista.Plano>

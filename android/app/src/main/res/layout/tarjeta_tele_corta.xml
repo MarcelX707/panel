@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Control corto de la tele -->
+<casa.panel.vista.Plano
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+    android:layout_marginTop="15dp" android:orientation="vertical" android:paddingHorizontal="21dp"
+    android:paddingTop="14dp" android:paddingBottom="20dp">
+
+    <LinearLayout
+        android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="48dp"
+        android:gravity="center_vertical">
+
+        <casa.panel.vista.Cabecera
+            android:id="@+id/corta_titulo" android:layout_width="0dp" android:layout_height="30dp"
+            android:layout_weight="1" app:titulo="Tele LG" app:glosa="映像" app:nota="Conectada" />
+
+        <casa.panel.vista.Placa
+            app:rotulo="Encender o apagar la tele" android:id="@+id/corta_energia" android:layout_width="48dp"
+            android:layout_height="48dp" android:layout_marginStart="14dp" app:nivel="peligro"
+            app:icono="@drawable/ic_encender" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:orientation="horizontal" android:id="@+id/corta_cuerpo" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="12dp">
+
+        <LinearLayout
+            android:orientation="vertical" android:layout_width="98dp" android:layout_height="match_parent">
+
+            <casa.panel.vista.Placa
+                app:rotulo="Atrás" android:id="@+id/corta_atras" android:layout_width="match_parent"
+                android:layout_height="0dp" android:layout_weight="1" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Inicio" android:id="@+id/corta_inicio" android:layout_width="match_parent"
+                android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Pausa" android:id="@+id/corta_pausa" android:layout_width="match_parent"
+                android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:orientation="vertical" android:layout_width="119dp" android:layout_height="match_parent"
+            android:layout_marginStart="14dp">
+
+            <casa.panel.vista.Placa
+                app:rotulo="YouTube" android:id="@+id/corta_1" android:layout_width="match_parent"
+                android:layout_height="0dp" android:layout_weight="1" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Netflix" android:id="@+id/corta_2" android:layout_width="match_parent"
+                android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Jellyfin" android:id="@+id/corta_3" android:layout_width="match_parent"
+                android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Prime Video" android:id="@+id/corta_4" android:layout_width="match_parent"
+                android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" />
+
+        </LinearLayout>
+
+        <casa.panel.vista.Cruceta
+            android:id="@+id/corta_flechas" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginStart="14dp" />
+
+    </LinearLayout>
+
+</casa.panel.vista.Plano>

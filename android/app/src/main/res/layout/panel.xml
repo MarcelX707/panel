@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Raíz: barra superior, las dos pantallas y el aviso que sube desde abajo. 1334 x 834 dp, como el mockup. -->
+<casa.panel.vista.HojaRegistro
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raiz" android:layout_width="match_parent" android:layout_height="match_parent">
+
+    <LinearLayout
+        android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="68dp"
+        android:paddingHorizontal="21dp" android:gravity="center_vertical">
+
+        <casa.panel.vista.Etiqueta
+            android:id="@+id/reloj" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textSize="34dp" app:letra="negrita" android:text="13:15" />
+
+        <casa.panel.vista.Etiqueta
+            android:id="@+id/fecha" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="20dp" android:textSize="17dp" app:tinta="fg2"
+            android:text="Martes 29 de diciembre" />
+
+        <LinearLayout
+            android:orientation="horizontal" android:id="@+id/lado_tele" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginStart="20dp" android:gravity="center_vertical"
+            android:visibility="gone">
+
+            <casa.panel.vista.Etiqueta
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15dp"
+                app:tinta="fg3" android:text="Control de la tele a la" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Izquierda" android:id="@+id/lado_izquierda" android:layout_width="104dp"
+                android:layout_height="44dp" android:layout_marginStart="12dp" app:cuerpo="15dp" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Derecha" android:id="@+id/lado_derecha" android:layout_width="96dp"
+                android:layout_height="44dp" android:layout_marginStart="6dp" app:cuerpo="15dp" />
+
+        </LinearLayout>
+
+        <casa.panel.vista.Etiqueta
+            android:id="@+id/conexion" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginStart="20dp" android:gravity="end" android:textSize="13dp"
+            app:letra="mono" app:tinta="fg3" android:maxLines="1" android:ellipsize="end"
+            android:text="laptop · nas · tele" />
+
+        <casa.panel.vista.Placa
+            app:rotulo="Ajustes" android:id="@+id/ajustes" android:layout_width="48dp" android:layout_height="48dp"
+            android:layout_marginStart="14dp" app:icono="@drawable/ic_ajustes" />
+
+        <casa.panel.vista.Plano
+            android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginStart="10dp"
+            android:padding="3dp" app:fondo="stone1">
+
+            <casa.panel.vista.Placa
+                app:rotulo="Inicio" android:id="@+id/ir_inicio" android:layout_width="92dp"
+                android:layout_height="match_parent" app:nivel="segmento" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Controles" android:id="@+id/ir_controles" android:layout_width="118dp"
+                android:layout_height="match_parent" app:nivel="segmento" />
+
+        </casa.panel.vista.Plano>
+
+    </LinearLayout>
+
+    <include
+        layout="@layout/pantalla_inicio" />
+
+    <include
+        layout="@layout/pantalla_controles" />
+
+    <casa.panel.vista.Plano
+        android:id="@+id/aviso" android:layout_width="wrap_content" android:layout_height="48dp"
+        android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="32dp"
+        android:paddingHorizontal="20dp" android:gravity="center" app:fondo="stone4" app:borde="edge"
+        android:visibility="gone" android:elevation="8dp">
+
+        <casa.panel.vista.Etiqueta
+            android:id="@+id/aviso_texto" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textSize="15dp" />
+
+    </casa.panel.vista.Plano>
+
+</casa.panel.vista.HojaRegistro>

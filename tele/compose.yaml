@@ -1,0 +1,13 @@
+services:
+  control-tele:
+    build: .
+    container_name: control-tele
+    network_mode: host   # necesario para encender la tele por red
+    restart: unless-stopped
+    user: "${UID_TELE:-1000}:${GID_TELE:-1000}"   # dueño de la carpeta data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: {driver: json-file, options: {max-size: 1m, max-file: "2"}}
+    env_file: .env
+    volumes: ["./data:/data"]

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pregunta con dos salidas: permisos de Claude y cierre forzado -->
+<casa.panel.vista.Plano
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="720dp" android:layout_height="wrap_content" android:orientation="vertical"
+    android:padding="30dp" app:fondo="stone4" app:borde="edge">
+
+    <casa.panel.vista.Etiqueta
+        android:id="@+id/pr_titulo" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textSize="24dp" app:letra="negrita" android:text="Ejecutar un comando" />
+
+    <casa.panel.vista.Etiqueta
+        android:id="@+id/pr_texto" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:textSize="15dp" app:tinta="fg2" android:text="En la laptop" />
+
+    <casa.panel.vista.Plano
+        android:id="@+id/pr_caja" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="16dp" android:padding="16dp" app:fondo="stone1">
+
+        <ScrollView
+            android:id="@+id/pr_rollo" android:layout_width="match_parent" android:layout_height="wrap_content">
+
+            <casa.panel.vista.Etiqueta
+                android:id="@+id/pr_codigo" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="14dp" app:letra="mono" android:lineSpacingExtra="5dp" android:textIsSelectable="true"
+                android:text="npm run build" />
+
+        </ScrollView>
+
+    </casa.panel.vista.Plano>
+
+    <LinearLayout
+        android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="52dp"
+        android:layout_marginTop="24dp" android:gravity="end">
+
+        <casa.panel.vista.Placa
+            app:rotulo="Cancelar" android:id="@+id/pr_no" android:layout_width="140dp"
+            android:layout_height="match_parent" />
+
+        <casa.panel.vista.Placa
+            app:rotulo="Permitir" android:id="@+id/pr_si" android:layout_width="160dp"
+            android:layout_height="match_parent" android:layout_marginStart="10dp" app:nivel="oro" />
+
+    </LinearLayout>
+
+</casa.panel.vista.Plano>

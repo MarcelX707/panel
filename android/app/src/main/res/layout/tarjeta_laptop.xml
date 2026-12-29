@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Laptop: música, volumen y apps abiertas -->
+<casa.panel.vista.Plano
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/tarjeta_laptop" android:layout_width="match_parent" android:layout_height="0dp"
+    android:layout_weight="472" android:orientation="horizontal" android:padding="22dp">
+
+    <LinearLayout
+        android:orientation="vertical" android:layout_width="0dp" android:layout_height="match_parent"
+        android:layout_weight="330">
+
+        <casa.panel.vista.Cabecera
+            android:layout_width="match_parent" android:layout_height="30dp" app:titulo="Laptop" app:glosa="端末" />
+
+        <LinearLayout
+            android:orientation="horizontal" android:id="@+id/reproductores" android:layout_width="match_parent"
+            android:layout_height="46dp" android:layout_marginTop="14dp" />
+
+        <LinearLayout
+            android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="96dp"
+            android:layout_marginTop="20dp" android:gravity="center_vertical">
+
+            <casa.panel.vista.Caratula
+                android:id="@+id/caratula" android:layout_width="96dp" android:layout_height="96dp" />
+
+            <LinearLayout
+                android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginStart="17dp">
+
+                <casa.panel.vista.Etiqueta
+                    android:id="@+id/cancion" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="24dp" app:letra="negrita" android:maxLines="2" android:ellipsize="end"
+                    android:text="Costa nublada" />
+
+                <casa.panel.vista.Etiqueta
+                    android:id="@+id/artista" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:textSize="16dp" app:tinta="fg2" android:maxLines="1"
+                    android:ellipsize="end" android:text="Los Faroles" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="40dp"
+            android:layout_marginTop="12dp" android:gravity="center_vertical">
+
+            <casa.panel.vista.Etiqueta
+                android:id="@+id/pasado" android:layout_width="48dp" android:layout_height="wrap_content"
+                android:textSize="13dp" app:letra="mono" app:tinta="fg2" android:text="1:48" />
+
+            <casa.panel.vista.Deslizador
+                android:id="@+id/avance" android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" />
+
+            <casa.panel.vista.Etiqueta
+                android:id="@+id/duracion" android:layout_width="54dp" android:layout_height="wrap_content"
+                android:gravity="end" android:textSize="13dp" app:letra="mono" app:tinta="fg2" android:text="3:52" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="64dp"
+            android:layout_marginTop="12dp">
+
+            <casa.panel.vista.Placa
+                app:rotulo="Anterior" android:id="@+id/anterior" android:layout_width="76dp"
+                android:layout_height="match_parent" app:icono="@drawable/ic_anterior" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Pausa" android:id="@+id/pausar" android:layout_width="0dp"
+                android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="12dp"
+                app:nivel="oro" app:icono="@drawable/ic_pausa" />
+
+            <casa.panel.vista.Placa
+                app:rotulo="Siguiente" android:id="@+id/siguiente" android:layout_width="76dp"
+                android:layout_height="match_parent" android:layout_marginStart="12dp" app:icono="@drawable/ic_siguiente" />
+
+        </LinearLayout>
+
+        <Space
+            android:layout_width="1dp" android:layout_height="0dp" android:layout_weight="1" />
+
+        <LinearLayout
+            android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="44dp"
+            android:gravity="center_vertical">
+
+            <casa.panel.vista.Etiqueta
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="16dp"
+                app:tinta="fg2" android:text="Volumen" />
+
+            <casa.panel.vista.Deslizador
+                android:id="@+id/volumen" android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" android:layout_marginStart="14dp" />
+
+            <casa.panel.vista.Etiqueta
+                android:id="@+id/volumen_n" android:layout_width="46dp" android:layout_height="wrap_content"
+                android:gravity="end" android:textSize="18dp" app:letra="negrita" android:text="45" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <casa.panel.vista.Plano
+        android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="373"
+        android:layout_marginStart="25dp" android:orientation="vertical" android:paddingHorizontal="19dp"
+        android:paddingTop="12dp" app:fondo="stone1">
+
+        <casa.panel.vista.Cabecera
+            android:id="@+id/apps_titulo" android:layout_width="match_parent" android:layout_height="36dp"
+            app:titulo="Apps abiertas" app:glosa="窓" app:nota="CPU y memoria" />
+
+        <casa.panel.vista.Etiqueta
+            android:id="@+id/apps_vacio" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:textSize="15dp" app:tinta="fg3" android:visibility="gone"
+            android:text="No hay ventanas abiertas." />
+
+        <ScrollView
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:scrollbars="none" android:fadingEdgeLength="28dp" android:requiresFadingEdge="vertical">
+
+            <LinearLayout
+                android:orientation="vertical" android:id="@+id/apps" android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+        </ScrollView>
+
+    </casa.panel.vista.Plano>
+
+</casa.panel.vista.Plano>
